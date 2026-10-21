@@ -1,7 +1,6 @@
 package accounts.services;
 
 import accounts.*;
-import accounts.factories.BankAccountFactory;
 import person.AccountOwner;
 
 import java.util.ArrayList;
@@ -26,21 +25,21 @@ public class BankAccountService {
     }
 
     public BankAccount createSavingBankAccount(AccountOwner accountOwner, double balance) {
-        BankAccount savingAccount = savingsAccountFactory.createSavingsAccount(accountOwner, balance);
+        BankAccount savingAccount = savingsAccountFactory.createSavingsWithBalance(accountOwner, balance);
         this.bankAccounts.add(savingAccount);
 
         return savingAccount;
     }
 
     public BankAccount createStudentBankAccount(AccountOwner accountOwner, double balance, String school) {
-        BankAccount studentAccount = bankAccountFactory.createStudentAccount(accountOwner, balance, school);
+        BankAccount studentAccount = studentAccountFactory.createStudentAccountWithBalance(accountOwner, school, balance);
         this.bankAccounts.add(studentAccount);
 
         return studentAccount;
     }
 
     public BankAccount createBusinessBankAccount(AccountOwner accountOwner, double balance) {
-        BankAccount businessAccount = bankAccountFactory.createBusinessBankAccount(accountOwner, balance);
+        BankAccount businessAccount = businessAccountFactory.createBusinessAccountWithBalance(accountOwner, balance);
         this.bankAccounts.add(businessAccount);
 
         return businessAccount;

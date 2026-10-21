@@ -7,6 +7,7 @@ import transfer.DepositTransferService;
 import transaction.TransferLoggerService;
 import transfer.WithdrawTransferService;
 import accounts.serialization.BankAccountJsonSerializator;
+import accounts.serialization.BankAccountXstreamSerializator;
 import java.util.Arrays;
 import java.util.List;
 
@@ -84,6 +85,17 @@ public class Main {
         List<BankAccount> allAccounts = Arrays.asList(business, current, savings, student);
         System.out.println("\nJSON všech účtů:");
         System.out.println(serializator.serializeAll(allAccounts));
+
+
+        // --- XML serializace účtů (XStream) ---
+        BankAccountXstreamSerializator XMLserializator = new BankAccountXstreamSerializator();
+
+        System.out.println("\nXML jednoho účtu (student):");
+        System.out.println(XMLserializator.serialize(student));
+
+        List<BankAccount> XMLallAccounts = Arrays.asList(business, current, savings, student);
+        System.out.println("\nXML všech účtů:");
+        System.out.println(XMLserializator.serializeAll(XMLallAccounts));
     }
 
     private static void printBalances(String title, BankAccount business, BankAccount current,
