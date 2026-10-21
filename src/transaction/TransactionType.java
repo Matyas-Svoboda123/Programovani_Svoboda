@@ -1,4 +1,4 @@
-package service;
+package transaction;
 
 public enum TransactionType {
     TRANSFER,

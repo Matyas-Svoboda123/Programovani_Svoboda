@@ -1,11 +1,15 @@
 import accounts.*;
 import person.AccountOwner;
 import person.AccountOwnerFactory;
-import service.Transaction;
+import transaction.Transaction;
 import transfer.AccountTransferService;
 import transfer.DepositTransferService;
-import transfer.TransferLoggerService;
+import transaction.TransferLoggerService;
 import transfer.WithdrawTransferService;
+import accounts.serialization.BankAccountJsonSerializator;
+import java.util.Arrays;
+import java.util.List;
+
 
 public class Main {
 
@@ -69,6 +73,17 @@ public class Main {
             System.out.println("  " + t.getType() + " " + t.getAmount() + " (poplatek " + t.getFee() + ")");
         }
         System.out.println("\nCelkem zalogováno transakcí: " + logger.getAllTransactions().size());
+
+
+        // --- JSON serializace účtů ---
+        BankAccountJsonSerializator serializator = new BankAccountJsonSerializator();
+
+        System.out.println("\nJSON jednoho účtu (student):");
+        System.out.println(serializator.serialize(student));
+
+        List<BankAccount> allAccounts = Arrays.asList(business, current, savings, student);
+        System.out.println("\nJSON všech účtů:");
+        System.out.println(serializator.serializeAll(allAccounts));
     }
 
     private static void printBalances(String title, BankAccount business, BankAccount current,
@@ -86,4 +101,6 @@ public class Main {
             System.out.println("  OK, odmítnuto: " + description + " -> " + e.getMessage());
         }
     }
+
+
 }

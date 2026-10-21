@@ -2,8 +2,9 @@ package transfer;
 
 import accounts.BankAccount;
 import service.FeeService;
-import service.Transaction;
-import service.TransactionFactory;
+import transaction.Transaction;
+import transaction.TransactionFactory;
+import transaction.TransferLoggerService;
 
 public class DepositTransferService {
 

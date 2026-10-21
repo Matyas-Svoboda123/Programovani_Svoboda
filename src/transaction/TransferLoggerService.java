@@ -1,6 +1,4 @@
-package transfer;
-
-import service.Transaction;
+package transaction;
 
 import java.util.ArrayList;
 import java.util.List;
