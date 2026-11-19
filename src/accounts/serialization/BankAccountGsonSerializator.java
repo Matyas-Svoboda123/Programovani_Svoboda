@@ -7,9 +7,14 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BankAccountGsonSerializator {
-    Gson gson = new Gson();
+    Gson gson;
 
-    BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory();
+    BankAccountSerializeFactory bankAccountSerializeFactory;
+
+    public BankAccountGsonSerializator(Gson gson, BankAccountSerializeFactory bankAccountSerializeFactory) {
+        this.gson = gson;
+        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
+    }
 
     public String serializeAll(List<BankAccount> bankAccounts){
         List<BankAccountSerialize> bankAccountSerialize = new LinkedList<>();

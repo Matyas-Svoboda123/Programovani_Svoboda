@@ -7,11 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BankAccountXstreamSerializator {
-    private final XStream xstream = new XStream();
+    private final XStream xstream;
 
-    BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory();
+    BankAccountSerializeFactory bankAccountSerializeFactory;
 
-    public BankAccountXstreamSerializator() {
+    public BankAccountXstreamSerializator(XStream xstream, BankAccountSerializeFactory bankAccountSerializeFactory) {
+        this.xstream = xstream;
+        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
         xstream.allowTypes(new Class[]{BankAccountSerialize.class});
         xstream.alias("bankAccount", BankAccountSerialize.class);
         xstream.alias("bankAccounts", ArrayList.class);

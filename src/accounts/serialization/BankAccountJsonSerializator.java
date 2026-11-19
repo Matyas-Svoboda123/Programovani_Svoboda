@@ -5,7 +5,11 @@ import accounts.BankAccount;
 import java.util.List;
 
 public class BankAccountJsonSerializator {
-    BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory();
+    BankAccountSerializeFactory bankAccountSerializeFactory;
+
+    public BankAccountJsonSerializator(BankAccountSerializeFactory bankAccountSerializeFactory) {
+        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
+    }
 
     public String serializeAll(List<BankAccount> bankAccounts){
         StringBuilder builder = new StringBuilder();

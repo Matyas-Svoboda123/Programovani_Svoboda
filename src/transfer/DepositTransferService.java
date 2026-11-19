@@ -8,11 +8,13 @@ import transaction.TransferLoggerService;
 
 public class DepositTransferService {
 
-    private final FeeService feeService = new FeeService();
-    private final TransactionFactory transactionFactory = new TransactionFactory();
+    private final FeeService feeService;
+    private final TransactionFactory transactionFactory;
     private final TransferLoggerService loggerService;
 
-    public DepositTransferService(TransferLoggerService loggerService) {
+    public DepositTransferService(FeeService feeService, TransactionFactory transactionFactory, TransferLoggerService loggerService) {
+        this.feeService = feeService;
+        this.transactionFactory = transactionFactory;
         this.loggerService = loggerService;
     }
 

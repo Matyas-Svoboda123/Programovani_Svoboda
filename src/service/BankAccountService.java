@@ -1,4 +1,4 @@
-package accounts.services;
+package service;
 
 import accounts.*;
 import person.AccountOwner;
@@ -9,10 +9,24 @@ import java.util.List;
 public class BankAccountService {
 
 
-    BusinessAccountFactory businessAccountFactory = new BusinessAccountFactory();
-    CurrentAccountFactory currentAccountFactory = new CurrentAccountFactory();
-    SavingsAccountFactory savingsAccountFactory = new SavingsAccountFactory();
-    StudentAccountFactory studentAccountFactory = new StudentAccountFactory();
+    BusinessAccountFactory businessAccountFactory;
+    CurrentAccountFactory currentAccountFactory;
+    SavingsAccountFactory savingsAccountFactory;
+    StudentAccountFactory studentAccountFactory;
+
+    public BankAccountService(BusinessAccountFactory businessAccountFactory,
+                              CurrentAccountFactory currentAccountFactory,
+                              SavingsAccountFactory savingsAccountFactory,
+                              StudentAccountFactory studentAccountFactory){
+        this.businessAccountFactory = businessAccountFactory;
+        this.currentAccountFactory = currentAccountFactory;
+        this.savingsAccountFactory = savingsAccountFactory;
+        this.studentAccountFactory = studentAccountFactory;
+    }
+
+    // Pro dekorátory (BankAccountWithLoggerService / BankAccountWithTimeStamp), které jen delegují na wrapped.
+    protected BankAccountService(){
+    }
 
 
     List<BankAccount> bankAccounts = new ArrayList<>();
