@@ -1,17 +1,18 @@
 package accounts;
 
+import currency.Currency;
 import person.AccountOwner;
 
 public class StudentAccount extends BankAccount {
     private String schoolName;
     private double overdraftLimit = -5000;
 
-    public StudentAccount(AccountOwner accountOwner, String accountNumber, String schoolName, String uuid) {
-        this(accountOwner, accountNumber, 0, schoolName, uuid);
+    public StudentAccount(AccountOwner accountOwner, String accountNumber, String schoolName, String uuid, Currency currency) {
+        this(accountOwner, accountNumber, 0, schoolName, uuid, currency);
     }
 
-    public StudentAccount(AccountOwner accountOwner, String accountNumber, double balance, String schoolName, String uuid) {
-        super(accountOwner, accountNumber, uuid, balance);
+    public StudentAccount(AccountOwner accountOwner, String accountNumber, double balance, String schoolName, String uuid, Currency currency) {
+        super(accountOwner, accountNumber, uuid, balance, currency);
         this.schoolName = schoolName;
     }
 

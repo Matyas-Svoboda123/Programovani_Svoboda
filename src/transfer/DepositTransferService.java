@@ -32,6 +32,7 @@ public class DepositTransferService {
         Transaction transaction = transactionFactory.createDepositTransaction(
                 bankAccount.getAccountNumber(),
                 amount,
+                bankAccount.getCurrency(),
                 depositBonus
         );
         loggerService.logTransaction(transaction);

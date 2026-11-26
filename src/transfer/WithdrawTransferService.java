@@ -39,6 +39,7 @@ public class WithdrawTransferService {
         Transaction transaction = transactionFactory.createWithdrawTransaction(
                 account.getAccountNumber(),
                 amount,
+                account.getCurrency(),
                 serviceFee
         );
         loggerService.logTransaction(transaction);

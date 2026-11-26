@@ -2,6 +2,7 @@ package transfer;
 
 import accounts.BankAccount;
 import accounts.StudentAccount;
+import currency.ExchangeRateService;
 import service.FeeService;
 import transaction.Transaction;
 import transaction.TransactionFactory;
@@ -12,11 +13,14 @@ public class AccountTransferService {
     private final FeeService feeService;
     private final TransactionFactory transactionFactory;
     private final TransferLoggerService loggerService;
+    private final ExchangeRateService exchangeRateService;
 
-    public AccountTransferService(FeeService feeService, TransactionFactory transactionFactory, TransferLoggerService loggerService) {
+    public AccountTransferService(FeeService feeService, TransactionFactory transactionFactory,
+                                  TransferLoggerService loggerService, ExchangeRateService exchangeRateService) {
         this.feeService = feeService;
         this.transactionFactory = transactionFactory;
         this.loggerService = loggerService;
+        this.exchangeRateService = exchangeRateService;
     }
 
     public void transfer(BankAccount fromAccount, BankAccount toAccount, double amount) {
@@ -39,13 +43,18 @@ public class AccountTransferService {
         double fee = feeService.getTransferFee(fromAccount, amount);
         double amountToDeposit = amount - fee;
 
+        // částka je v měně zdrojového účtu, příjemce dostane přepočet do měny svého účtu
+        double amountInTargetCurrency = exchangeRateService.convert(
+                amountToDeposit, fromAccount.getCurrency(), toAccount.getCurrency());
+
         fromAccount.sub(amount);
-        toAccount.add(amountToDeposit);
+        toAccount.add(amountInTargetCurrency);
 
         Transaction transaction = transactionFactory.createTransferTransaction(
                 fromAccount.getAccountNumber(),
                 toAccount.getAccountNumber(),
                 amount,
+                fromAccount.getCurrency(),
                 fee
         );
         loggerService.logTransaction(transaction);

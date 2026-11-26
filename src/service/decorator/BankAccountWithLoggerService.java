@@ -1,6 +1,7 @@
 package service.decorator;
 
 import accounts.BankAccount;
+import currency.Currency;
 import person.AccountOwner;
 import service.BankAccountService;
 
@@ -15,34 +16,34 @@ public class BankAccountWithLoggerService extends BankAccountService {
     }
 
     @Override
-    public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance) {
-        System.out.println("Creating current account...");
-        BankAccount account = wrapped.createCurrentBankAccount(accountOwner, balance);
-        System.out.println("Created current account.");
+    public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
+        System.out.println("Creating current account (" + currency + ")...");
+        BankAccount account = wrapped.createCurrentBankAccount(accountOwner, balance, currency);
+        System.out.println("Created current account (" + currency + ").");
         return account;
     }
 
     @Override
-    public BankAccount createSavingBankAccount(AccountOwner accountOwner, double balance) {
-        System.out.println("Creating savings account...");
-        BankAccount account = wrapped.createSavingBankAccount(accountOwner, balance);
-        System.out.println("Created savings account.");
+    public BankAccount createSavingBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
+        System.out.println("Creating savings account (" + currency + ")...");
+        BankAccount account = wrapped.createSavingBankAccount(accountOwner, balance, currency);
+        System.out.println("Created savings account (" + currency + ").");
         return account;
     }
 
     @Override
-    public BankAccount createStudentBankAccount(AccountOwner accountOwner, double balance, String school) {
-        System.out.println("Creating student account...");
-        BankAccount account = wrapped.createStudentBankAccount(accountOwner, balance, school);
-        System.out.println("Created student account.");
+    public BankAccount createStudentBankAccount(AccountOwner accountOwner, double balance, String school, Currency currency) {
+        System.out.println("Creating student account (" + currency + ")...");
+        BankAccount account = wrapped.createStudentBankAccount(accountOwner, balance, school, currency);
+        System.out.println("Created student account (" + currency + ").");
         return account;
     }
 
     @Override
-    public BankAccount createBusinessBankAccount(AccountOwner accountOwner, double balance) {
-        System.out.println("Creating business account...");
-        BankAccount account = wrapped.createBusinessBankAccount(accountOwner, balance);
-        System.out.println("Created business account.");
+    public BankAccount createBusinessBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
+        System.out.println("Creating business account (" + currency + ")...");
+        BankAccount account = wrapped.createBusinessBankAccount(accountOwner, balance, currency);
+        System.out.println("Created business account (" + currency + ").");
         return account;
     }
 

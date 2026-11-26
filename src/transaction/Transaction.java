@@ -1,20 +1,10 @@
 package transaction;
 
+import currency.Currency;
+
 import java.time.LocalDateTime;
 
-/**
- * Nemenny (immutable) zaznam o jedne transakci.
- *
- * Co ukladame a proc:
- *  - id                  jednoznacna identifikace zaznamu
- *  - type                druh operace (prevod / vklad / vyber)
- *  - sourceAccountNumber odkud penize odesly (u vkladu null)
- *  - targetAccountNumber kam penize prisly (u vyberu null)
- *  - amount              puvodni castka operace
- *  - fee                 poplatek, ktery si banka vzala (prevod / vyber z firemniho uctu)
- *  - bonus               bonus, ktery klient dostal navic (vklad na studentsky ucet)
- *  - timestamp           kdy k operaci doslo
- */
+
 public class Transaction {
 
     private final String id;
@@ -22,17 +12,21 @@ public class Transaction {
     private final String sourceAccountNumber;
     private final String targetAccountNumber;
     private final double amount;
+    private final Currency currency;
     private final double fee;
     private final double bonus;
     private final LocalDateTime timestamp;
 
     public Transaction(String id, TransactionType type, String sourceAccountNumber, String targetAccountNumber,
-                       double amount, double fee, double bonus, LocalDateTime timestamp) {
+                       double amount, Currency currency, double fee, double bonus, LocalDateTime timestamp) {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Transaction id must not be empty.");
         }
         if (type == null) {
             throw new IllegalArgumentException("Transaction type must not be null.");
+        }
+        if (currency == null) {
+            throw new IllegalArgumentException("Transaction currency must not be null.");
         }
         if (timestamp == null) {
             throw new IllegalArgumentException("Transaction timestamp must not be null.");
@@ -48,6 +42,7 @@ public class Transaction {
         this.sourceAccountNumber = sourceAccountNumber;
         this.targetAccountNumber = targetAccountNumber;
         this.amount = amount;
+        this.currency = currency;
         this.fee = fee;
         this.bonus = bonus;
         this.timestamp = timestamp;
@@ -73,6 +68,10 @@ public class Transaction {
         return amount;
     }
 
+    public Currency getCurrency() {
+        return currency;
+    }
+
     public double getFee() {
         return fee;
     }
@@ -92,9 +91,9 @@ public class Transaction {
                 ", type=" + type +
                 ", source=" + (sourceAccountNumber == null ? "-" : sourceAccountNumber) +
                 ", target=" + (targetAccountNumber == null ? "-" : targetAccountNumber) +
-                ", amount=" + amount +
-                ", fee=" + fee +
-                ", bonus=" + bonus +
+                ", amount=" + amount + " " + currency +
+                ", fee=" + fee + " " + currency +
+                ", bonus=" + bonus + " " + currency +
                 ", timestamp=" + timestamp +
                 '}';
     }
