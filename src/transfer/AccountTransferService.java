@@ -2,6 +2,7 @@ package transfer;
 
 import accounts.BankAccount;
 import accounts.StudentAccount;
+import com.google.inject.Inject;
 import currency.ExchangeRateService;
 import service.FeeService;
 import transaction.Transaction;
@@ -10,18 +11,14 @@ import transaction.TransferLoggerService;
 
 public class AccountTransferService {
 
-    private final FeeService feeService;
-    private final TransactionFactory transactionFactory;
-    private final TransferLoggerService loggerService;
-    private final ExchangeRateService exchangeRateService;
-
-    public AccountTransferService(FeeService feeService, TransactionFactory transactionFactory,
-                                  TransferLoggerService loggerService, ExchangeRateService exchangeRateService) {
-        this.feeService = feeService;
-        this.transactionFactory = transactionFactory;
-        this.loggerService = loggerService;
-        this.exchangeRateService = exchangeRateService;
-    }
+    @Inject
+    private FeeService feeService;
+    @Inject
+    private TransactionFactory transactionFactory;
+    @Inject
+    private TransferLoggerService loggerService;
+    @Inject
+    private ExchangeRateService exchangeRateService;
 
     public void transfer(BankAccount fromAccount, BankAccount toAccount, double amount) {
         if (fromAccount == null || toAccount == null) {

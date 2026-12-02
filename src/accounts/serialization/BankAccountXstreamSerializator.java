@@ -1,19 +1,19 @@
 package accounts.serialization;
 
 import accounts.BankAccount;
+import com.google.inject.Inject;
 import com.thoughtworks.xstream.XStream;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class BankAccountXstreamSerializator {
-    private final XStream xstream;
+    private final XStream xstream = new XStream();
 
+    @Inject
     BankAccountSerializeFactory bankAccountSerializeFactory;
 
-    public BankAccountXstreamSerializator(XStream xstream, BankAccountSerializeFactory bankAccountSerializeFactory) {
-        this.xstream = xstream;
-        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
+    public BankAccountXstreamSerializator() {
         xstream.allowTypes(new Class[]{BankAccountSerialize.class});
         xstream.alias("bankAccount", BankAccountSerialize.class);
         xstream.alias("bankAccounts", ArrayList.class);

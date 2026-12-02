@@ -1,23 +1,22 @@
 package transaction;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import currency.Currency;
 import currency.ExchangeRateService;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class TransferLoggerService {
 
-    private final ExchangeRateService exchangeRateService;
-    private final Currency displayCurrency;
-    private final Currency fallbackCurrency;
-    private final List<Transaction> transactions = new ArrayList<>();
+    @Inject
+    private ExchangeRateService exchangeRateService;
 
-    public TransferLoggerService(ExchangeRateService exchangeRateService, Currency displayCurrency, Currency fallbackCurrency) {
-        this.exchangeRateService = exchangeRateService;
-        this.displayCurrency = displayCurrency;
-        this.fallbackCurrency = fallbackCurrency;
-    }
+    private final Currency displayCurrency = Currency.EUR;
+    private final Currency fallbackCurrency = Currency.CZK;
+    private final List<Transaction> transactions = new ArrayList<>();
 
     public void logTransaction(Transaction transaction) {
         if (transaction != null) {

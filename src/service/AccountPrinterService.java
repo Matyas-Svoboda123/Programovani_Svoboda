@@ -1,6 +1,7 @@
 package service;
 
 import accounts.BankAccount;
+import com.google.inject.Inject;
 import currency.Currency;
 import currency.ExchangeRateService;
 
@@ -8,15 +9,13 @@ import java.util.List;
 
 public class AccountPrinterService {
 
-    private final ExchangeRateService exchangeRateService;
-    private final Currency displayCurrency;
-    private final Currency fallbackCurrency;
+    @Inject
+    private ExchangeRateService exchangeRateService;
 
-    public AccountPrinterService(ExchangeRateService exchangeRateService, Currency displayCurrency, Currency fallbackCurrency) {
-        this.exchangeRateService = exchangeRateService;
-        this.displayCurrency = displayCurrency;
-        this.fallbackCurrency = fallbackCurrency;
-    }
+    // měna, do které se ve výpisech přepočítává (druhá měna vedle měny účtu)
+    private final Currency displayCurrency = Currency.EUR;
+    // použije se, když je účet přímo v displayCurrency, aby výpis vždy ukázal dvě různé měny
+    private final Currency fallbackCurrency = Currency.CZK;
 
     public void printAccount(BankAccount account) {
         // přepočítáváme do displayCurrency; pokud je účet přímo v ní, použijeme fallbackCurrency, aby byly měny vždy dvě různé

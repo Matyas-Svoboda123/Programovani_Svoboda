@@ -1,14 +1,12 @@
 package accounts.serialization;
 import accounts.BankAccount;
+import com.google.inject.Inject;
 
 import java.util.List;
 
 public class BankAccountXmlSerializator {
+    @Inject
     BankAccountSerializeFactory bankAccountSerializeFactory;
-
-    public BankAccountXmlSerializator(BankAccountSerializeFactory bankAccountSerializeFactory) {
-        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
-    }
 
     public String serializeAll(List<BankAccount> bankAccounts){
         StringBuilder builder = new StringBuilder();

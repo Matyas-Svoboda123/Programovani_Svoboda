@@ -1,33 +1,25 @@
 package service;
 
 import accounts.*;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import currency.Currency;
 import person.AccountOwner;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class BankAccountService {
 
-
+    @Inject
     BusinessAccountFactory businessAccountFactory;
+    @Inject
     CurrentAccountFactory currentAccountFactory;
+    @Inject
     SavingsAccountFactory savingsAccountFactory;
+    @Inject
     StudentAccountFactory studentAccountFactory;
-
-    public BankAccountService(BusinessAccountFactory businessAccountFactory,
-                              CurrentAccountFactory currentAccountFactory,
-                              SavingsAccountFactory savingsAccountFactory,
-                              StudentAccountFactory studentAccountFactory){
-        this.businessAccountFactory = businessAccountFactory;
-        this.currentAccountFactory = currentAccountFactory;
-        this.savingsAccountFactory = savingsAccountFactory;
-        this.studentAccountFactory = studentAccountFactory;
-    }
-
-    // Pro dekorátory (BankAccountWithLoggerService / BankAccountWithTimeStamp), které jen delegují na wrapped.
-    protected BankAccountService(){
-    }
 
 
     List<BankAccount> bankAccounts = new ArrayList<>();

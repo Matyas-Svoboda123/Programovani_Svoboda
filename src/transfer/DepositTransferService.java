@@ -1,6 +1,7 @@
 package transfer;
 
 import accounts.BankAccount;
+import com.google.inject.Inject;
 import service.FeeService;
 import transaction.Transaction;
 import transaction.TransactionFactory;
@@ -8,15 +9,12 @@ import transaction.TransferLoggerService;
 
 public class DepositTransferService {
 
-    private final FeeService feeService;
-    private final TransactionFactory transactionFactory;
-    private final TransferLoggerService loggerService;
-
-    public DepositTransferService(FeeService feeService, TransactionFactory transactionFactory, TransferLoggerService loggerService) {
-        this.feeService = feeService;
-        this.transactionFactory = transactionFactory;
-        this.loggerService = loggerService;
-    }
+    @Inject
+    private FeeService feeService;
+    @Inject
+    private TransactionFactory transactionFactory;
+    @Inject
+    private TransferLoggerService loggerService;
 
     public void deposit(BankAccount bankAccount, double amount) {
         if (bankAccount == null) {
